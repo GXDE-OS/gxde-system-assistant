@@ -21,7 +21,7 @@ Package: gxde-system-assistant
 Architecture: any
 Conflicts: sysbro
 Replaces: sysbro
-Depends: ${shlibs:Depends}, ${misc:Depends}
+Depends: ${shlibs:Depends}, ${misc:Depends}, pkexec
 Recommends: 
  gxde-timer,
  deepin-clone,

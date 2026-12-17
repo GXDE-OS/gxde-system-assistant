@@ -24,6 +24,8 @@ int main(int argc, char *argv[])
 
     MainWindow w;
     w.show();
+    w.resize(520, 720);
+    w.setFixedSize(520, 720);
 
     Dtk::Widget::moveToCenter(&w);
 

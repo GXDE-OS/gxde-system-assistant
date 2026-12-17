@@ -11,7 +11,7 @@ else
     LRELEASE=lrelease
 fi
 
-ts_list=(`ls src/translations/*.ts` `ls sysbro-startup-apps/translations/*.ts` `ls sysbro-file-shredder/translations/*.ts` `ls sysbro-network-test/translations/*.ts`)
+ts_list=(`ls src/translations/*.ts` `ls sysbro-startup-apps/translations/*.ts` `ls sysbro-file-shredder/translations/*.ts` `ls sysbro-network-test/translations/*.ts` `ls sysbro-cpufreq/translations/*.ts`)
 
 for ts in "${ts_list[@]}"
 do

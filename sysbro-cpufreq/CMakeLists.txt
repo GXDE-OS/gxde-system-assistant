@@ -10,7 +10,13 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
 
 # Sources files
-file(GLOB SRCS "*.h" "*.cpp")
+set(SRCS
+    main.cpp
+    mainwindow.cpp
+    mainwindow.h
+    cpufreq-common.cpp
+    cpufreq-common.h
+)
 
 # Find the library
 find_package(PkgConfig REQUIRED)
@@ -33,10 +39,24 @@ target_link_libraries(sysbro-cpufreq
     Qt6::Network
 )
 
+add_executable(sysbro-cpufreq-helper
+    helper/main.cpp
+    cpufreq-common.cpp
+)
+target_include_directories(sysbro-cpufreq-helper PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_options(sysbro-cpufreq-helper PRIVATE -Wall)
+
 file(GLOB QM_FILES "translations/*.qm")
 install(FILES ${QM_FILES}
         DESTINATION share/sysbro-cpufreq/translations)
 
 
 install(TARGETS sysbro-cpufreq DESTINATION bin)
+install(TARGETS sysbro-cpufreq-helper DESTINATION lib/gxde-system-assistant)
+install(FILES state/mode state/turbo
+        DESTINATION /var/lib/gxde-system-assistant/cpufreq)
+install(FILES com.gxde.system-assistant.cpufreq-helper.policy
+        DESTINATION share/polkit-1/actions)
+install(FILES sysbro-cpufreq-restore.service
+        DESTINATION lib/systemd/system)
 

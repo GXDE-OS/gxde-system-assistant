@@ -1,0 +1,12 @@
+[Unit]
+Description=Restore GXDE power plan CPU core and turbo settings
+After=local-fs.target
+ConditionPathExists=/sys/devices/system/cpu
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/gxde-system-assistant/sysbro-cpufreq-helper restore
+
+[Install]
+WantedBy=multi-user.target
