@@ -1,4 +1,4 @@
-gxde-system-assistant (1.0.1) UNRELEASED; urgency=medium
+gxde-system-assistant (1.0.2) UNRELEASED; urgency=medium
 
   * 修复工具箱无硬件查看器问题
   * 添加推荐依赖修复工具箱无放大镜问题
@@ -7,8 +7,9 @@ gxde-system-assistant (1.0.1) UNRELEASED; urgency=medium
   * 修复打开从工具箱打开的应用UI显示异常的问题
   * 迁移至 Qt6
   * 移除包 kmag
+  * feat: 电源计划支持启用/禁用睿频、禁用CPU核心
 
- -- gfdgd_xi <3025613752@qq.com>  Fri, 14 Aug 2026 21:58:31 +0800
+ -- gfdgd_xi <3025613752@qq.com>  Thu, 17 Dec 2026 20:37:22 +0800
 
 gxde-system-assistant (0.9.13) UNRELEASED; urgency=medium
 
